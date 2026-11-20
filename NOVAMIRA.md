@@ -101,9 +101,9 @@ De skip-link (href="#main") en main met id="main" zitten in het paginatemplate (
 ## 5. Knoppen, navigatie, FAQ en formulieren
 
 - CrocoBuilder kent geen apart Button-element: **.btn .btn-primary, .btn-ghost en .btn-outline worden Link-elementen met die classes**; tekstkleur #fff bij btn-primary (in de accent-sectie: witte knop, tekst --bg-accent, zie de tabel in regel 2).
-- **FAQ:** details/summary worden een Collection-element met gedrag Accordion, default alle items dicht. Cheer-vierkant (faq-chevron) is een CSS-element; bij een native accordion zonder chevron-plugin is de pijl eventueel de builder-variant accepteren.
+- **FAQ:** details/summary worden een Collection-element met gedrag Accordion, default alle items dicht. Chevron-vierkant (faq-chevron) is een CSS-element; bij een native accordion zonder chevron-plugin is de pijl eventueel de builder-variant accepteren.
 - **Formulieren:** deze site heeft er geen. Contact is mailto/tel: dat blijft zo (contact-zonder-formulier-regel); JetFormBuilder alleen als de opdrachtgever later een formulier vraagt.
-- **JavaScript-features die geen builder-tegenhanger hebben** (alle uit js/main.js): reveal-on-scroll (IntersectionObserver), lightbox met delken en toetsenbordbediening, mobiel hamburgermenu, FAQ één-tegelijk-open, theme-toggle. Conversiebesluit per feature: (a) laten vervallen voor de droogproef, of (b) als kleine custom snippet in het paginatemplate behouden. Standaard: mobiel menu overnemen uit de builder, FAQ-accordion via Collection, overige vallen weg, behalve als de opdrachtgever ze expliciet wil.
+- **JavaScript-features die geen builder-tegenhanger hebben** (alle uit js/main.js): reveal-on-scroll (IntersectionObserver), lightbox met deler-knop en toetsenbordbediening, mobiel hamburgermenu, FAQ één-tegelijk-open, theme-toggle. Conversiebesluit per feature: (a) laten vervallen voor de droogproef, of (b) als kleine custom snippet in het paginatemplate behouden. Standaard: mobiel menu overnemen uit de builder, FAQ-accordion via Collection, overige vallen weg, behalve als de opdrachtgever ze expliciet wil.
 
 ## 6. Assets en head
 
