@@ -1,114 +1,121 @@
-# NOVAMIRA.md — conversie-instructie naar bewerkbare WordPress/CrocoBuilder-blokken
+# NOVAMIRA.md — site-specifieke conversie-instructie (hypnosetherapie.nu conceptdemo)
 
-Doel: dit template foutloos vertalen naar native, visueel bewerkbare CrocoBuilder-elementen. Novamira MCP volgt deze regels bij de omzetting. De vaste volgorde staat in AGENTS.md en luidt: eerst Global Style Tools, dan assets en basisstructuur, daarna de Theme Builder, en ten slotte header, footer en secties.
+Doel: dèze one-pager foutloos vertalen naar native, visueel bewerkbare CrocoBuilder-elementen. Novamira MCP volgt deze regels bij de omzetting. De volgorde staat in AGENTS.md en luidt: eerst Global Style Tools, dan assets en basisstructuur, daarna de Theme Builder, en ten slotte header, footer en secties.
+
+Belangrijk: dit bestand is herschreven voor het eigen ontwerp van deze site. De cijfertabellen van het BBs-basisdesign (section 80px, radius 12px, container 1152px, breakpoints 480/640px) gelden hier niet; onderstaande waarden zijn herleid uit css/style.css van deze repo en zijn leidend.
 
 ## 0. Vereiste invoer
 
-- **css/style.css is verplichte invoer.** Zonder dat bestand blijven berekende waarden onopgelost: bedenk ze niet, maar laat ze open tot de CSS er is. Reken vaste waarden altijd uit de werkelijke tokens in het aangeleverde bestand; de tabellen hieronder gelden voor de standaardtokens en wijken af zodra de klant het :root-blok aanpast.
-- **Inhoud is geen onderdeel van de conversie.** Ontbrekende bedrijfsgegevens, taalkeuzes, dienstnamen, FAQ-antwoorden of formuliervelden blijven [placeholders]; de converter verzindt nooit inhoud.
+- **css/style.css is verplichte invoer.** Reken vaste waarden altijd uit de werkelijke tokens in het aangeleverde bestand.
+- **Inhoud is geen onderdeel van de conversie.** Ontbrekende bedrijfsgegevens blijven [placeholders]; de converter verzint nooit inhoud.
 
 ## 1. Import-scope van de Global Style Tools
 
-- Importeer **het volledige css/style.css** in de CrocoBuilder Global Style Tools: de :root-tokens worden global styles en álle component-classes blijven als CSS-classes werken.
-- Elementen krijgen hun oorspronkelijke classes mee (CSS-classes-veld van het element). Builder-instellingen gebruik je alleen voor wat een class niet kan: structuur (Grid-kolommen, containerbreedte) en elementtypes.
-- **Bij conflict wint de class**: vul geen inline builder-stijlen in die een geïmporteerde class dupliceren; pas de class aan, niet het element.
-- Fonts in de Global Styles: alleen als /assets/fonts/ woff2-bestanden bevat; anders de system-ui-stack uit --font-family overnemen. Nooit een Google Font of ander CDN toevoegen.
-- scroll-behavior: smooth en prefers-reduced-motion blijven uit de geïmporteerde CSS werken; er is geen aparte builder-instelling nodig.
+- Importeer **het volledige css/style.css** in de CrocoBuilder Global Style Tools: de :root-tokens worden global styles en alle component-classes blijven als CSS-classes werken.
+- Elementen houden hun oorspronkelijke classes (CSS-classes-veld van het element). Builder-instellingen alleen voor wat een class niet kan: structuur (Grid-kolommen, containerbreedte) en elementtypes.
+- **Bij conflict wint de class**: geen inline builder-stijlen die een geïmporteerde class dupliceren.
+- **Dark theme:** de site heeft een licht/donker-schakelaar (html[data-theme="dark"] overschrijft alle :root-tokens; toggle in main.js, voorkeur in localStorage). CrocoBuilder heeft hier geen native tegenhanger voor. Conversiebesluit vóór start: (a) donkerthema laten vallen en alleen het lichte palet omzetten, of (b) de tokenswitch als kleine custom snippet behouden. Standaard bij deze droogproef: optie (a), tenzij de opdrachtgever anders zegt.
+- **Fonts:** --font-head is "Fraunces" (serif), --font-body is "Inter". Beide laden nu via een Google Fonts-CDN-link in de head. De standaardregel is: geen CDN-font, zelf hosten als woff2. Voor de droogproef is het conversiebesluit: fonts zelf hosten (woff2 via de mediatheek) of de bestaande CDN-link overnemen; kies zelf-hosting zodra de licentiebestanden er zijn, tot die tijd is de CDN-link de werkende tussenoplossing.
 
 ## 2. Berekende CSS-waarden naar builder-instellingen
 
-Reken alle calc()- en clamp()-waarden uit het aangeleverde css/style.css. Standaardtabel (bij --spacing-unit: 8px):
+Alle waarden herleid uit css/style.css van deze site (root 16px):
 
 | CSS | Vaste waarde |
 |---|---|
-| calc(--spacing-unit × 0.5) | 4px (nav-CTA blok-padding) |
-| calc(--spacing-unit × 1) | 8px |
-| calc(--spacing-unit × 1.5) | 12px (notice, skip-link, site-header__inner, btn, faq__answer, review__author, nav-CTA inline-padding) |
-| calc(--spacing-unit × 2) | 16px (container padding-inline, gaps) |
-| calc(--spacing-unit × 3) | 24px |
-| --space-section: 5rem | 80px desktop, 48px t/m 640px (token-override in @media 40em) |
-| .hero: calc(--space-section × 1.5) | 120px desktop, 72px mobiel |
-| --container-max: 72rem | 1152px maximale breedte inclusief padding-inline 16px (netto contentbreedte 1120px) |
-| --radius / --radius-small | 12px / 8px |
-| --shadow | 0 2px 8px rgba(0,0,0,.08) |
-| clamp h1 | 32px mobiel tot 48px desktop |
-| clamp h2 | 24px mobiel tot 32px desktop |
-| .hero__subtitle | 18px (1.125rem), max-width 45rem (720px) |
-| --line-height | 1.6 (h1-titels .hero__title/.page-header__title 1.2, .section__title 1.25) |
-| scroll-padding-top | 64px (calc(--spacing-unit x 8)) op alle breedtes; 128px (x 16) t/m 480px |
+| scroll-padding-top: calc(--header-h 68px + --notice-h 38px + 12px) | 118px |
+| --header-h / --notice-h | 68px / 38px (sticky header top: 38px, notice sticky top: 0) |
+| .container | max 1120px, padding-inline 24px (netto content 1072px) |
+| .container-narrow | max 820px, maar #autisme en #lezingen overschrijven naar 1120px |
+| .section padding | 96px 0 desktop, 72px 0 t/m 900px |
+| .hero padding | 80px 0 120px desktop; 64px 0 96px t/m 760px |
+| .hero min-height | calc(100svh - 106px) (header 68 + notice 38) |
+| --radius / --radius-sm | 20px / 12px |
+| --shadow / --shadow-lg | 0 10px 30px rgba(44,35,64,.08) / 0 24px 60px rgba(44,35,64,.14) |
+| --ease | cubic-bezier(0.22, 1, 0.36, 1) |
+| .hero-title clamp(2.6rem, 7.5vw, 4.8rem) | 41.6px mobiel t/m ~555px, lineair tot 76.8px vanaf ~1024px viewport |
+| .section-title clamp(1.7rem, 3.4vw, 2.4rem) | 27.2px t/m ~800px, lineair tot 38.4px vanaf ~1129px viewport |
+| .hero-subtitle clamp(1.05rem, 2.2vw, 1.3rem) | 16.8px t/m ~764px, lineair tot 20.8px vanaf ~945px; max-width 620px |
+| line-height | body 1.65; .hero-title 1.05; .section-title 1.2 |
+| .btn padding/radius | 14px 30px, radius 999px (pill) |
+| .nav-list a | padding 8px 12px, radius 999px |
 
-**Breakpoints:** de CSS gebruikt 30em (480px, nav-vercompacting) en 40em (640px, token-override). Stelt de builder custom breakpoints in op 480/640px; kan dat niet, gebruik dan de dichtstbijzijnde builder-breakpoint (meestal 768px) en controleer het resultaat visueel.
+Kleur-tokens (light theme): --bg #faf6ef, --bg-alt #f3ecdf, --bg-card #ffffff, --bg-accent #2c2340, --text #2c2340, --text-soft #5d5470, --text-on-accent #f5efe4, --primary #7c5cbf, --primary-deep #5d3fa3, --primary-soft #ece4fa, --gold #c9973f, --link #5d3fa3, --link-visited #8a4fb8, --border #e6ddcb. Donkerthema in html[data-theme="dark"] (alleen relevant bij conversiebesluit 1b).
 
-**clamp()-interpolatie (bij 16px root):** h1 loopt op van 32px (vanaf 640px viewport, 5vw) naar 48px (vanaf 960px); h2 loopt van 24px (vanaf circa 686px, 3.5vw) naar 32px (vanaf circa 914px). Binnen die vensters is de waarde lineair in de viewportbreedte, geen vast getal. Kolomwissels auto-fit minmax(16rem, 1fr): 2 kolommen zodra het grid 528px binnenruimte heeft, 3 kolommen vanaf 800px binnenruimte; bij 16px container-padding is dat circa 560px resp. 832px viewport. Behoud clamp() en minmax() via de geïmporteerde CSS; schrijf alleen bij een handmatige omzetting de volledige formules en binnenbreedtes uit.
+**Breakpoints deze site:** 900px (kaarten naar 1 kolom, sectie 72px), 760px (mobiel menu, grids naar 1 kolom, hero kleiner, footer kolom), 600px (lightboxknoppen), 400px (container padding 18px, knoppen 100% breed, kaart padding 26px 22px). Stel de builder custom breakpoints in op 900/760/400; kan dat niet, kies de dichtstbijzijnde builder-breakpoints en controleer visueel.
 
-**Statussen en gedrag (hover/focus):** neem de kleuren over uit de CSS, niet zelf kiezen:
+**Statussen en gedrag (hover/focus):** kleuren uit de CSS, niet zelf kiezen:
 
 | State | Waarde |
 |---|---|
-| .site-nav__link:hover/:focus | kleur --color-primary |
-| .btn--primary:hover/:focus | achtergrond --color-primary-dark |
-| nav-CTA :hover/:focus | achtergrond --color-primary-dark, tekst --color-on-primary |
-| .skip-link | onzichtbaar tot :focus (top: 1rem), zit in het paginatemplate, niet per pagina |
+| .nav-list a:hover/:focus | kleur --text, achtergrond --primary-soft |
+| a.nav-cta:hover | achtergrond --primary-deep, tekst #fff |
+| .btn-primary:hover | achtergrond --primary-deep, translateY(-2px), shadow 0 14px 32px rgba(124,92,191,.42) |
+| .card:hover | translateY(-6px), shadow-lg |
+| .faq-item summary:hover | kleur --primary |
+| .section-accent .btn-primary | achtergrond #fff, tekst --bg-accent (in de accent-sectie!), hover #f0e9ff |
 
-Focusstijlen lopen op :focus; controleer na omzetting of de builder-states (normal/hover/focus/visited) niets hebben overschreven.
+## 3. Grids, gaps en tussenstanden
 
-## 3. Grids, gaps en betweenstanden
-
-Auto-fit en minmax() kunnen niet als waarde in de invoervelden van een visuele builder; CrocoBuilder Grid ondersteunt wél een handmatige kolomdefinitie via CSS Grid-sporen. Per sectie:
-
-- **3 kaarten** (.cards, .reviews): 3 kolommen vanaf ~832px, 2 kolommen vanaf ~560px, 1 kolom daaronder (auto-fit minmax(16rem, 1fr) geeft deze tussenstand). Kan de builder maar twee stappen: 3 desktop / 1 mobiel en het verschil expliciet accepteren.
-- **2 kaarten**: 2 kolommen desktop, 1 kolom mobiel.
-- **Gaps**: .cards en .reviews 16px, .faq 8px (komt uit de classes; niet opnieuw als builder-getal invullen).
+- **.cards (diensten en werkwijze):** repeat(3, 1fr), gap 24px. Onder 900px: 1 kolom met max-width 560px gecentreerd. Er is geen 2-koloms-tussenstand in dit ontwerp; bouw dus 3 kolommen desktop en 1 kolom vanaf 900px.
+- **.about-grid (over):** 240px 1fr, gap 36px. Onder 760px: 1 kolom, foto max 220px gecentreerd.
+- **.lezingen-grid:** 1fr auto, gap 40px; poster vast 300px breed. Onder 760px: 1 kolom, poster 260px gecentreerd.
+- **.contact-grid:** 1fr 1fr, gap 44px binnen .contact-card (max 920px, padding 36px). Onder 760px: 1 kolom, kaart max 560px, padding 26px 22px.
+- **.pricing-card:** max 560px gecentreerd.
+- Gaps komen uit de classes; niet opnieuw als builder-getal invullen.
 
 ## 4. Secties, container en data-section-attributen
 
-- **.container** is geen per-element class maar de containerinstelling van het template: maximale breedte 1152px inclusief padding-inline 16px (netto contentbreedte 1120px). Stel dat één keer in; herhaal de class niet per Block.
-- Elke sectie draagt een anker-id (ook de hero: id="hero") én een **data-section-attribuut** met het sectielabel. Gebruik het label als naam van het CrocoBuilder-blok. Elke sectie wordt een **Block met tag section**; het oorspronkelijke id en de classes komen mee als blokattributen. Ondersteunt de builder geen vrij data-*-veld, dan vervalt data-section zonder gevolg: het is conversiehulp, id en classes zijn de blijvende ankers.
-- Kaarten binnen een sectie komen in een Grid-element, elke kaart apart als Block met tag article (of figure).
-- Subpagina's (404, privacy, tekstpagina's): de paginakop is een Block met tag section, anker-id en data-section="page-header" (bevat de h1 met class page-header__title); de inhoudsblokken zijn aparte Blocks met data-section="text" en eigen anker-id. In WordPress is 404.html een eigen fouttemplate van het thema met dezelfde opbouw (paginakop overnemen, navigatie van het thema laten).
-- Vaste labels: hero, services, reviews, about, faq, contact (like-for-like); page-header (paginakop-blok); text (tekstblok); team (team-grid); pricing (prijstabel/-kaarten); gallery (afbeeldingen-grid met lightbox); cta (CTA-banner); posts (blog-/berichtengrid, JetEngine-loop indien regel 7); form (JetFormBuilder, geplaatst volgens regel 5); map (kaart-blok, embed volgens de klik-om-te-laden-regel).
+De neuf secties met anker-id en data-section (label = naam van het CrocoBuilder-blok, tag section, id en classes meenemen als blokattributen):
+
+| id | data-section | Bijzonderheden |
+|---|---|---|
+| hero | hero | Golfanimatie (hero-waves svg) is decoratief; behouden als afbeelding/svg-blok of vervangen door statische variant, animatie is geen builder-feature |
+| diensten | services | 3 kaarten zonder afbeeldingen, card-icon inline svg's |
+| over | about | about-grid: ronde portretfoto (aspect 484/577, border 5px --primary-soft) naast lange tekst |
+| werkwijze | services | 3 kaarten mét afbeeldingen (card-img bloedt uit boven de kaart: width calc(100% + 60px), margin -34px -30px 22px; onder 760px -26px -22px 18px), card-featured heeft gradient + --primary-rand |
+| prijzen | pricing | 1 gecentreerde kaart met lijst |
+| autisme | text | platte tekstsectie (container-narrow, effectief 1120px) |
+| lezingen | posts | tekstkolom + posterfoto; Google Maps is een gewone link (geen embed) |
+| faq | faq | 3 details/summary-items, alle items dicht als default |
+| contact | contact | accent-sectie (#2c2340), kaart met adres/tel/mailto-links + foto; knoppen: .section-accent .btn-primary is wit met donkere tekst |
+
+- **.container** is de containerinstelling van het template: max 1120px, padding-inline 24px. Niet per Block herhalen.
+- Kaarten binnen een sectie als Grid-element; elke kaart een Block met tag article.
 
 ## 4b. Header, footer en notice-balk (Theme Builder)
 
-De HTML-commentaarmarkers (header:start/end, footer:start/end) vervallen na omzetting; het WordPress-header/footer-template is de nieuwe bron van waarheid. Vertaaltabel:
-
 | HTML | CrocoBuilder |
 |---|---|
-| header.site-header + class | Block met tag header; sticky + achtergrond + onderrand blijven uit de class |
-| .site-header__inner (flex, space-between, wrap) | Flex-container |
-| .site-header__brand | Link-element met class (of Heading met link erin) |
-| nav.site-nav | Nav Menu-element met class site-nav |
-| nav-CTA (.site-nav__link--cta.btn.btn--primary) | standaard een aparte Link-element naast het Nav Menu; menu-item met extra CSS-klassen alleen als de gegenereerde menu-HTML de klassen aantoonbaar op de <a> (niet de <li>) zet |
-| footer.site-footer + p's | Block met tag footer; Flex-wrap met twee Text-elementen met classes |
-| aside.notice (boven de header) | aparte boven-pagina-regio of bovenaan in de header-template, altijd vóór .site-header |
+| .notice-bar (goudkleurig, sticky top 0, min-hoogte 38px) | aparte boven-pagina-regio of bovenaan in de header-template, altijd vóór .site-header |
+| header.site-header | Block met tag header; sticky top 38px, hoogte 68px, backdrop blur 14px, onderrand --border |
+| .header-inner | Flex-container (space-between, gap 16px) |
+| .brand + inline svg (brand-mark) | Link-element met class; het sv-logo kan als inline svg-tekst of afbeelding mee |
+| nav.main-nav > ul.nav-list | Nav Menu-element met class main-nav; menu-items krijgen de nav-lijst-styling via de geïmporteerde CSS |
+| a.nav-cta (Contact-knop, class op de a) | standaard een apart Link-element met classes nav-cta btn btn-primary naast het Nav Menu; menu-item met extra CSS-klassen alleen als de gegenereerde menu-HTML de classes aantoonbaar op de <a> zet |
+| footer.site-footer > .footer-inner | Block met tag footer; Flex-wrap met twee Text-elementen (footer-brand, footer-note), @760px kolom |
+| .theme-toggle | alleen meenemen bij conversiebesluit dark theme (1b), anders vervallen |
 
-De skip-link (href="#main") en main met id="main" zitten in het paginatemplate (body-regio van de Theme Builder), niet in header- of footer-template.
+De skip-link (href="#main") en main met id="main" zitten in het paginatemplate (body-regio Theme Builder), niet in header- of footer-template.
 
-## 5. Knoppen (Link), navigatie, FAQ (Collection+Accordion) en formulieren (JetFormBuilder)
+## 5. Knoppen, navigatie, FAQ en formulieren
 
-- CrocoBuilder kent géén apart Button- of Form-element: elementen met classes btn en btn--primary worden **Link-elementen** met die classes; de tekstkleur komt uit --color-on-primary. Een submitknoop binnen een formulier hoort bij het formulier (JetFormBuilder).
-- Navigatie-CTA: standaard een aparte Link-element naast het Nav Menu-element (WordPress zet extra menu-item-klassen vaak op de <li>, terwijl de btn-classes op de <a> horen); een menu-item met extra CSS-klassen is de fallback als de gegenereerde HTML de klassen op de <a> zet en de focusstijl behouden blijft. Op mobiel blijft de CTA altijd zichtbaar als knop. Submenu's maximaal één niveau diep.
-- FAQ-secties (details/summary) worden een **Collection-element met gedrag Accordion**; **default: alle items dicht, net als native details** (een open item is een bewuste keuze van de opdrachtgever). Heeft de builder geen Collection-Accordion, dan core Details-elementen behouden of een JetEngine-listing met accordion-gedrag.
-- Reviews (figure/blockquote) worden een quote- of testimonial-blok.
-- Formulieren zijn géén CrocoBuilder-element: bouw het formulier in **JetFormBuilder** en plaats het via het JetForm-blok of de JetFormBuilder-shortcode. Velden met labels, browser-validatie, honeypot als verborgen veld, privacyzin en (indien van toepassing) een niet-vooraf-aangevinkt akkoordveld. Verwerken gebeurt via de bestaande n8n-webhook of Forms-integratie, zonder capture-diensten van derden.
-- **Contact-zonder-formulier:** bevat de sectie data-section="contact" alléén een mailto-Link, dan blijft dat zo, tenzij de opdrachtgever een formulier vraagt. Dan: JetFormBuilder-formulier met velden naam, e-mail, bericht (als [placeholder]-labels zolang niet aangeleverd), honeypot en privacyzin, geplaatst binnen dezelfde contact-sectie; de mailto-link blijft als val-terug-optie; het sectielabel blijft contact (form is alleen voor een zelfstandige formulierpagina).
+- CrocoBuilder kent geen apart Button-element: **.btn .btn-primary, .btn-ghost en .btn-outline worden Link-elementen met die classes**; tekstkleur #fff bij btn-primary (in de accent-sectie: witte knop, tekst --bg-accent, zie de tabel in regel 2).
+- **FAQ:** details/summary worden een Collection-element met gedrag Accordion, default alle items dicht. Cheer-vierkant (faq-chevron) is een CSS-element; bij een native accordion zonder chevron-plugin is de pijl eventueel de builder-variant accepteren.
+- **Formulieren:** deze site heeft er geen. Contact is mailto/tel: dat blijft zo (contact-zonder-formulier-regel); JetFormBuilder alleen als de opdrachtgever later een formulier vraagt.
+- **JavaScript-features die geen builder-tegenhanger hebben** (alle uit js/main.js): reveal-on-scroll (IntersectionObserver), lightbox met delken en toetsenbordbediening, mobiel hamburgermenu, FAQ één-tegelijk-open, theme-toggle. Conversiebesluit per feature: (a) laten vervallen voor de droogproef, of (b) als kleine custom snippet in het paginatemplate behouden. Standaard: mobiel menu overnemen uit de builder, FAQ-accordion via Collection, overige vallen weg, behalve als de opdrachtgever ze expliciet wil.
 
-## 6. Externe inhoud, taal en schema/head
+## 6. Assets en head
 
-- Embeds (YouTube, Maps, Calendly) volgens de klik-om-te-laden-regel: statische link naar de bron, de iframe laadt pas na klik, altijd met title en loading="lazy".
-- Statistieken blijven cookieloos: geen cookie-consent-plugin nodig.
-- **Meertaligheid:** de pluginkeuze (WPML of Polylang) maakt de beheerder vóór de omzetting vast; de converter kiest niet. De taalwissel komt in de header als tekstlinks (geen vlaggen). Het Theme Builder-header/footer-template geldt voor alle talen: vertalingen via de string-vertaling van de plugin, template níét dupliceren. De tweede taal zelf is een [placeholder] tot die is aangeleverd.
-- **Head-tags en JSON-LD:** komen uit de vertaling (SEO-plugin of code-snippet in de head-regio van het template). Heeft de SEO-plugin een eigen LocalBusiness-module: precies één bron — schakel die module uit zodra de eigen snippet uit de HTML is overgenomen. De FAQPage-schema wordt uit dezelfde [placeholders] gevuld als de zichtbare FAQ-Collection en blijft daarmee in sync: geen eigen FAQ-module van de plugin ernaast.
+- Zes foto's in gebruik, uploaden naar de WordPress Media Library: nynke-muntendam.png (over), trap-naar-binnen.jpg, quantum-hypnose.jpg, kinder-hypnose.jpg (werkwijze), events.jpg (lezingen), quantum-aarde.jpg (contact). Niet in gebruik (niet uploaden voor de conversie): info-avond-2025.png, schermopname-25076.png, schermopname-25077.png.
+- Externe embeds: geen (alleen een gewone Google Maps-tekstlink, blijft link).
+- Head/JSON-LD: deze HTML heeft geen JSON-LD. Eventuele SEO-plugin-module (LocalBusiness/FAQPage) mag als één bron worden toegevoegd; niet naast een eigen snippet.
+- Meertaligheid: niet van toepassing (NL-only).
 
-## 7. Wanneer een JetEngine-CPT?
+## 7. Volgorde van de omzetting
 
-- Statische, eenmalige kaarten op een one-pager blijven statische CrocoBuilder-elementen.
-- Maak pas een JetEngine-CPT met velden en Listing Grid als items **afzonderlijk beheerd, hergebruikt of op archiefpagina's getoond** moeten worden (bijv. blogposts, teamleden, portfolio). Verzonnen CPT's voor drie statische dienstkaarten zijn fout.
-
-## 8. Volgorde van de omzetting
-
-1. css/style.css volledig importeren in de Global Style Tools (tokens én classes landen dus eerst).
-2. Assets uploaden naar de WordPress Media Library (beschrijvende bestandsnamen worden de mediatitel); pagina's aanmaken; JetEngine-CPT's alléén indien regel 7 dat voorschrijft.
-3. In de CrocoBuilder **Theme Builder eerst het paginatemplate (of conditieknooppunt) aanmaken en de weergaveconditie instellen**; skip-link en main met id="main" horen bij dit template.
-4. Header, footer en notice-balk bouwen en aan dat template toewijzen.
-5. De body opbouwen: per pagina de secties (gevonden via de data-section-attributen) omzetten volgens de regels hierboven, met de containerinstelling uit regel 4 als templatebreedte.
+1. css/style.css volledig importeren in de Global Style Tools (tokens én classes eerst).
+2. De zes foto's uploaden naar de Media Library; startpagina aanmaken.
+3. Theme Builder: eerst paginatemplate met weergaveconditie (hele site), skip-link en main id="main" daarin; containerinstelling 1120px vastleggen.
+4. Notice-balk, header en footer bouwen en aan het template toewijzen.
+5. Body opbouwen: de negen secties via de data-section-tabel in regel 4, in dezelfde volgorde als de one-pager.
