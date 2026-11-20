@@ -66,7 +66,7 @@ Kleur-tokens (light theme): --bg #faf6ef, --bg-alt #f3ecdf, --bg-card #ffffff, -
 
 ## 4. Secties, container en data-section-attributen
 
-De neuf secties met anker-id en data-section (label = naam van het CrocoBuilder-blok, tag section, id en classes meenemen als blokattributen):
+De negen secties met anker-id en data-section (label = naam van het CrocoBuilder-blok, tag section, id en classes meenemen als blokattributen):
 
 | id | data-section | Bijzonderheden |
 |---|---|---|
